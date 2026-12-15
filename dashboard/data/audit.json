@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T14:29:27Z",
+  "generated_at": "2026-12-15T14:08:58Z",
   "repository": "sholtomaud/arrivals",
   "mode": "github",
   "readiness": {
@@ -186,7 +186,7 @@
       "impact": "high",
       "blocks_autonomy": false,
       "status": "improve",
-      "evidence": "Pass rate 88%; failing now: none.",
+      "evidence": "Pass rate 89%; failing now: none.",
       "why": "Agents operating on a red default branch compound failures instead of converging.",
       "recommendation": "Restore failing default-branch workflows before resuming autonomous resolution.",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.ci --repo .",
