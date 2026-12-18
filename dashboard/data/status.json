@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T22:14:35Z",
+  "generated_at": "2026-12-18T05:36:15Z",
   "repository": "sholtomaud/arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/arrivals/actions/runs/50170533265",
+  "run_url": "https://github.com/sholtomaud/arrivals/actions/runs/50233458678",
   "summary": {
     "autonomy": "supervised",
     "readiness_score": 95,
@@ -38,7 +38,7 @@
     "agent_resolution_share": 1
   },
   "pulls": {
-    "open": 0,
+    "open": 2,
     "merged": 34,
     "open_agent_prs": 0,
     "merged_agent_prs": 0,
@@ -55,14 +55,14 @@
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
     "issues_sampled": 29,
-    "pulls_sampled": 35,
+    "pulls_sampled": 37,
     "commits_sampled": 100,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 46,
-    "passing_runs": 41,
-    "pass_rate": 0.891,
+    "total_runs": 45,
+    "passing_runs": 40,
+    "pass_rate": 0.889,
     "failing_workflows": []
   },
   "delivery": {
