@@ -1,0 +1,429 @@
+{
+ "region": "perth",
+ "source": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+ "gtfs": {
+  "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+  "sha256": "aee9c432240d52b2baf6ae84062160544c2a442b786c36219fa5b77791f85535",
+  "builtOn": "2026-12-20",
+  "parserVersion": 8,
+  "routes": 13,
+  "licence": "Public Transport Authority of WA timetable data. This data is available free of charge from www.transperth.wa.gov.au",
+  "oddNames": {}
+ },
+ "hash": "9cab22147501ecd6abf2cd2a8c88cda6f7b818b25410db45c8b2a332fe04d29d",
+ "timetables": [
+  {
+   "id": "gtfs-perth-WES-RAI-4106",
+   "title": "Airport Line",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "68915441db01fa6ddd8802656a86a124a8fba8ff4e736313e47661bf28629ae7",
+   "compact": "37e27301557947e462f8db0cca74e9d8dff254e2b46f923d2a733f5a13d81cd1",
+   "stations": [
+    "Airport Central",
+    "Bayswater",
+    "City West",
+    "Claisebrook",
+    "Claremont",
+    "Daglish",
+    "East Perth",
+    "High Wycombe",
+    "Karrakatta",
+    "Loch Street",
+    "Maylands",
+    "Mciver",
+    "Meltham",
+    "Mt Lawley",
+    "Perth",
+    "Perth Underground",
+    "Redcliffe",
+    "Shenton Park",
+    "Showgrounds",
+    "Subiaco",
+    "West Leederville"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-WES-RAI-1830",
+   "title": "Armadale Line",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "e23ddb0e481494cea3f6c7d74d5859bed653da73ae4ae61d2715f48bb3ccf122",
+   "compact": "8f5eea506485b57b35eb485d3f2629d07811df9a5eb67e5ce4ba808a1df56c34",
+   "stations": [
+    "Armadale",
+    "Beckenham",
+    "Burswood",
+    "Byford",
+    "Cannington",
+    "Carlisle",
+    "Challis",
+    "Claisebrook",
+    "Gosnells",
+    "Kelmscott",
+    "Kenwick",
+    "Maddington",
+    "Mciver",
+    "Oats Street",
+    "Perth",
+    "Perth Stadium",
+    "Queens Park",
+    "Seaforth",
+    "Sherwood",
+    "Victoria Park"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-TRA-TRA-137",
+   "title": "Australind",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "1d88afa4df3171e6329106ec8c1abbcc805a417f887d0c61fda03908ae167501",
+   "compact": "9aab8b76fa83c223c09ba53b440e0dc8dc184fb7cee4da56789bcdb3fe8dc958",
+   "stations": [
+    "Armadale",
+    "Brunswick Junction",
+    "Bunbury",
+    "Byford",
+    "Cookernup",
+    "Harvey",
+    "Mundijong",
+    "North Dandalup",
+    "Perth",
+    "Pinjarra",
+    "Serpentine",
+    "Waroona",
+    "Yarloop"
+   ],
+   "tables": 1,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-TRA-TRA-3528",
+   "title": "AvonLink",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "54bdc98c2107bde11337f39e59946aee48225ef9b590c13381b33ae0f2d46140",
+   "compact": "3b05862fa6881a87dc4345155fc16f62fd90ec99568ba53f2f09e9bb7d574be6",
+   "stations": [
+    "East Perth",
+    "Midland",
+    "Northam",
+    "Toodyay"
+   ],
+   "tables": 1,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-WES-RAI-4248",
+   "title": "Ellenbrook Line",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "a6aeeebf91cef81c69c0f1244eac3ba36211d068e362b1674cfaf31e6af56666",
+   "compact": "635418048a25fb9a180fa2790adb19f4f1114c011801941ef3fa601d6006ef90",
+   "stations": [
+    "Ballajura",
+    "Bayswater",
+    "Claisebrook",
+    "East Perth",
+    "Ellenbrook",
+    "Maylands",
+    "Mciver",
+    "Meltham",
+    "Morley",
+    "Mt Lawley",
+    "Noranda",
+    "Perth",
+    "Whiteman Park"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-WES-RAI-1829",
+   "title": "Fremantle Line",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "2347143cc134fc35be0d1fd45e3d4ef8e72f3dc8e556e2395fb1ff82a3664ca4",
+   "compact": "79b07d0115beff3e79e6e35e51936df11bfd9a4bd00e2bf2d26e08eb73a6da6b",
+   "stations": [
+    "City West",
+    "Claremont",
+    "Cottesloe",
+    "Daglish",
+    "Fremantle",
+    "Grant Street",
+    "Karrakatta",
+    "Loch Street",
+    "Mosman Park",
+    "North Fremantle",
+    "Perth",
+    "Perth Stadium",
+    "Perth Underground",
+    "Shenton Park",
+    "Showgrounds",
+    "Subiaco",
+    "Swanbourne",
+    "Victoria Street",
+    "West Leederville"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-WES-RAI-1865",
+   "title": "Mandurah Line",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "959d46e922f9d38f67d442aa9ae64a2ad0d2f86edc9252f23d61df9c0c2725eb",
+   "compact": "6435ead98dcf3b4e415dd36f78213487c3fa386c93fa87cb082e19ec8df0b12e",
+   "stations": [
+    "Aubin Grove",
+    "Bull Creek",
+    "Canning Bridge",
+    "Cockburn Central",
+    "Elizabeth Quay",
+    "Kwinana",
+    "Lakelands",
+    "Mandurah",
+    "Murdoch",
+    "Perth Underground",
+    "Rockingham",
+    "Warnbro",
+    "Wellard"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-TRA-TRA-3527",
+   "title": "MerredinLink",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "54ccc1b44ef6fc72fef9f50575f19e3bd33a64e55895f29d031fc6f8ee9dc859",
+   "compact": "fdf94513fd445e6cb2255a4b8b545596afac37621c43b0c01381dfe7cef6e577",
+   "stations": [
+    "Cunderdin",
+    "Doodlakine",
+    "East Perth",
+    "Hines Hill",
+    "Kellerberrin",
+    "Meckering",
+    "Merredin",
+    "Midland",
+    "Northam",
+    "Tammin",
+    "Toodyay"
+   ],
+   "tables": 1,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-WES-RAI-3871",
+   "title": "Midland Line",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "446524b0bb8899ee0bb2e98428836684bbefb215cbdae8a17d04086e04753c64",
+   "compact": "d77b7cbf4de00ca3d3c3e615efb6cc8ea62758db30a56c42ffd2172fc06cdb5b",
+   "stations": [
+    "Ashfield",
+    "Bassendean",
+    "Bayswater",
+    "Claisebrook",
+    "East Guildford",
+    "East Perth",
+    "Guildford",
+    "Maylands",
+    "Mciver",
+    "Meltham",
+    "Midland",
+    "Mt Lawley",
+    "Perth",
+    "Success Hill",
+    "Woodbridge"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-TRA-TRA-145",
+   "title": "Prospector",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "f4f3aa216d75135cbb44fb59446958009e854c2b5d35c88729fe834178abf922",
+   "compact": "adbe14ca0ba59e444eff7897562064415d05f5e6bbacde52a3a7288574cc662e",
+   "stations": [
+    "Bodallin",
+    "Bonnie Vale",
+    "Carrabin",
+    "Cunderdin",
+    "Doodlakine",
+    "East Perth",
+    "Hines Hill",
+    "Kalgoorlie",
+    "Kellerberrin",
+    "Koolyanobbing",
+    "Meckering",
+    "Merredin",
+    "Midland",
+    "Moorine Rock",
+    "Northam",
+    "Southern Cross",
+    "Tammin",
+    "Toodyay"
+   ],
+   "tables": 1,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-WES-RAI-4313",
+   "title": "Stadium Special",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "6e3f1dbef31ef50b5d62cf4a45a27fc7e966ae686f1c754995b4690ddf2b8c0c",
+   "compact": "5858fc454242ded59bce1c87ba3523d05929e6695311489856831d293fcd3b1b",
+   "stations": [
+    "Aubin Grove",
+    "Cockburn Central",
+    "Kwinana",
+    "Lakelands",
+    "Mandurah",
+    "Nicholson Rd",
+    "Perth Stadium",
+    "Ranford Rd",
+    "Rockingham",
+    "Thornlie",
+    "Warnbro",
+    "Wellard"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-WES-RAI-1831",
+   "title": "Thornlie-Cockburn Line",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "2258a52b600b4b75d5b9e3b0ceb6b52ba3300ab187255ecf73c1846b2d66e696",
+   "compact": "9552a0f762716e2e59f3795948594c6b9e4b71f543f3c99586ef2fa6771a2739",
+   "stations": [
+    "Beckenham",
+    "Burswood",
+    "Cannington",
+    "Carlisle",
+    "Claisebrook",
+    "Cockburn Central",
+    "Mciver",
+    "Nicholson Rd",
+    "Oats Street",
+    "Perth",
+    "Perth Stadium",
+    "Queens Park",
+    "Ranford Rd",
+    "Thornlie",
+    "Victoria Park"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-perth-WES-RAI-1827",
+   "title": "Yanchep Line",
+   "url": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-19",
+   "validTo": "2027-01-10",
+   "sha256": "a1d41588d48d43badeb49cf2737196fc1a5062ae9cc89bbb64014c863305c360",
+   "compact": "09359cb8b16b5a70e4b6b34c70daef74ea424a950d923cbe0ed85dac38003910",
+   "stations": [
+    "Alkimos",
+    "Butler",
+    "Clarkson",
+    "Currambine",
+    "Edgewater",
+    "Eglinton",
+    "Elizabeth Quay",
+    "Glendalough",
+    "Greenwood",
+    "Joondalup",
+    "Leederville",
+    "Perth",
+    "Perth Stadium",
+    "Perth Underground",
+    "Stirling",
+    "Warwick",
+    "Whitfords",
+    "Yanchep"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  }
+ ]
+}
