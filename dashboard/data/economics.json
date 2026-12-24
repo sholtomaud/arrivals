@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T23:12:56Z",
+  "generated_at": "2026-12-24T06:22:13Z",
   "repository": "sholtomaud/arrivals",
   "mode": "github",
   "price_table": {
@@ -300,14 +300,14 @@
       },
       "measured_spent": null,
       "pace_per_day": {
-        "low": 24.78,
-        "high": 99.13
+        "low": 23.75,
+        "high": 95
       },
       "projected_month_end": {
-        "low": 768.26,
-        "high": 3073.04
+        "low": 736.25,
+        "high": 2945
       },
-      "days_elapsed": 23,
+      "days_elapsed": 24,
       "days_in_month": 31
     },
     "agentic": {
@@ -318,14 +318,14 @@
       },
       "measured_spent": 0,
       "pace_per_day": {
-        "low": 1.67,
-        "high": 16.7
+        "low": 1.6,
+        "high": 16
       },
       "projected_month_end": {
-        "low": 51.76,
-        "high": 517.57
+        "low": 49.6,
+        "high": 496
       },
-      "days_elapsed": 23,
+      "days_elapsed": 24,
       "days_in_month": 31
     }
   },
@@ -345,7 +345,7 @@
   },
   "payoff": [
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "readiness_score": 95,
       "monthly_savings": {
         "low": -289,
