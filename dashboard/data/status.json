@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T06:24:23Z",
+  "generated_at": "2026-12-25T18:49:09Z",
   "repository": "sholtomaud/arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/arrivals/actions/runs/51739113424",
+  "run_url": "https://github.com/sholtomaud/arrivals/actions/runs/51831766647",
   "summary": {
     "autonomy": "supervised",
     "readiness_score": 97,
@@ -61,8 +61,8 @@
   },
   "ci": {
     "total_runs": 45,
-    "passing_runs": 41,
-    "pass_rate": 0.911,
+    "passing_runs": 42,
+    "pass_rate": 0.933,
     "failing_workflows": []
   },
   "delivery": {
