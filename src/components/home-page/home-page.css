@@ -51,6 +51,33 @@
   }
 }
 
+/* Which day: today, or planning up to a week ahead. */
+:host .day-pick {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: -0.4rem;
+}
+:host .day-label {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+:host .day-select {
+  font: 600 1.1rem/1.2 var(--font-board);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.6rem;
+  min-height: 2.75rem;
+}
+:host .day-select:focus {
+  border-color: var(--line);
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
 /* The board: the one bold element, like a platform display. */
 :host .board {
   background: var(--line);

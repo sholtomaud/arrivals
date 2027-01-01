@@ -39,12 +39,17 @@ export function plannedMessage(
   j: Journey,
   now: number,
   style: MessageStyle = 'eta',
-  to?: string
+  to?: string,
+  /** Another day, in words ("tomorrow", "on Sun 3 Jan"; plan-day.ts). */
+  day = ''
 ): string {
   const est: Estimate = { journey: j, delay: 0, eta: j.arr, boardedAt: now };
-  if (style === 'pickup') return textMessage(home, est, false, style, to);
-  const lead = j.dep > now ? 'Catching' : 'On';
-  return `${lead} the ${formatTime(j.dep)} 🚆 ETA ${home} ${formatTime(j.arr)}`;
+  if (style === 'pickup') {
+    const text = textMessage(home, est, false, style, to);
+    return day ? `${text} (${day})` : text;
+  }
+  const lead = day || j.dep > now ? 'Catching' : 'On';
+  return `${lead} the ${formatTime(j.dep)}${day ? ` ${day}` : ''} 🚆 ETA ${home} ${formatTime(j.arr)}`;
 }
 
 /** A number a dialler accepts (digits, a leading +), or null if it can't be a phone number. */

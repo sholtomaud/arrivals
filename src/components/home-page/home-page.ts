@@ -78,6 +78,7 @@ import { Router } from '../../core/router/router.ts';
 import { journeyRows, type StopRow } from '../../services/journey-rows.ts';
 import { railImage, styleOf } from '../../services/mode-style.ts';
 import { locationRefused } from '../../services/location-help.ts';
+import { dayClock, dayWords, planDays } from '../../services/plan-day.ts';
 import {
   HERE,
   REACH_M,
@@ -134,6 +135,8 @@ export class HomeComponent extends BaseComponent {
   /** Planning from your location: the last fix, and how finding it went. */
   #here: { at: Position; time: number } | null = null;
   #hereState: 'idle' | 'finding' | 'refused' | 'failed' = 'idle';
+  /** Planning another day: 0 is today (the app opens on today). */
+  #dayAhead = 0;
   #openTrip = '';
   #alarmFired = false;
   #arrivedShown = false;
@@ -193,6 +196,11 @@ export class HomeComponent extends BaseComponent {
       this.#saveStations();
     });
     this.delegate('click', '[data-depart]', () => this.#startTrip());
+    this.delegate('change', '[data-day]', (_e, el) => {
+      this.#dayAhead = Number((el as HTMLSelectElement).value) || 0;
+      this.#selected = null;
+      this.#render();
+    });
     this.delegate('click', '[data-here-plan]', (_e, el) => {
       this.#from.value = el.dataset.station ?? '';
       this.#saveStations();
@@ -747,7 +755,8 @@ export class HomeComponent extends BaseComponent {
             this.#preview,
             melbourneClock(new Date()).minutes,
             this.#settings.message,
-            this.#settings.contactName
+            this.#settings.contactName,
+            dayWords(melbourneClock(new Date()), this.#dayAhead)
           )
         );
       return;
@@ -915,6 +924,12 @@ export class HomeComponent extends BaseComponent {
     )
       this.#locate();
     this.#renderHere();
+    this.#renderDays(clock);
+
+    if (this.#dayAhead > 0) {
+      this.#renderPlanned(clock);
+      return;
+    }
 
     const list = this.#journeys(from, home, clock);
     const t = this.#trip;
@@ -966,6 +981,90 @@ export class HomeComponent extends BaseComponent {
     );
     this.#renderDepartures(list, clock.minutes, tripEst?.journey);
     this.#renderActions(tripEst, selected ?? prompt, next);
+  }
+
+  /** The Day chooser: today, tomorrow and the days after (plan-day.ts). */
+  #renderDays(clock: Clock) {
+    const select = $<HTMLSelectElement>(this, '[data-day]');
+    const days = planDays(clock);
+    if (this.#dayAhead >= days.length) this.#dayAhead = 0;
+    const key = days.map((d) => d.date).join();
+    if (select.dataset.days !== key) {
+      select.dataset.days = key;
+      select.replaceChildren(
+        ...days.map((d) => new Option(d.label, String(d.offset)))
+      );
+    }
+    select.value = String(this.#dayAhead);
+  }
+
+  /**
+   * Another day: its whole timetable in Departures, and on the board the
+   * service you tap (or the day's first), timetabled. Nothing live: no
+   * countdown, "Departing now" or GPS, which are for today.
+   */
+  #renderPlanned(today: Clock) {
+    const { from, home } = this.#settings;
+    const day = dayClock(today, this.#dayAhead);
+    const label = planDays(today)[this.#dayAhead].label;
+    // That day's services (yesterday's late-running ones belong to yesterday).
+    const list = this.#journeys(from, home, day).filter((j) => j.dep >= 0);
+    const selected =
+      this.#selected !== null
+        ? list.find((j) => j.dep === this.#selected)
+        : undefined;
+    if (this.#selected !== null && !selected) this.#selected = null;
+    const j = selected ?? list[0];
+    this.#current = null;
+    this.#prompting = false;
+
+    const title = $(this, '[data-board-title]');
+    for (const sel of [
+      '[data-chip]',
+      '[data-clear]',
+      '[data-track]',
+      '[data-live]',
+      '[data-updated]',
+    ])
+      $<HTMLElement>(this, sel).hidden = true;
+    $(this, '[data-eta]').textContent = j ? formatTime(j.arr) : '--:--';
+    $<HTMLElement>(this, '[data-eta-label]').hidden = !j;
+    $(this, '[data-eta-place]').textContent = j ? `at ${home}` : '';
+    this.#arriveAt = null;
+    this.#tick();
+    this.#renderLine(j);
+    const drawn = !$<HTMLElement>(this, '[data-line]').hidden;
+    $(this, '[data-legs-extra]').innerHTML = j ? legsHtml(j, drawn) : '';
+    const how = $(this, '[data-assumption]');
+    if (j) {
+      title.textContent = selected
+        ? `${label}: the ${formatTime(j.dep)} ${modeName(j.mode)}`
+        : `${label}: first ${modeName(j.mode)} ${formatTime(j.dep)}`;
+      how.textContent =
+        `${label}, the ${formatTime(j.dep)} ${modeName(j.mode)} from ${from} is timetabled to reach ${home} at ${formatTime(j.arr)}. ` +
+        (selected ? '' : 'Tap another service in Departures to plan it. ') +
+        'Timetables can change, so check again on the day.' +
+        changeSentence(j) +
+        temporarySentence(j);
+    } else {
+      title.textContent = `${label}: no services`;
+      how.textContent = this.#timetables.length
+        ? `No services from ${from} to ${home} ${dayWords(today, this.#dayAhead)}.`
+        : 'Timetables are still loading.';
+    }
+    this.#renderDepartures(list, null, undefined, label);
+
+    // Plans can be shared (the message says the day), not started.
+    const share = $<HTMLButtonElement>(this, '[data-share]');
+    for (const sel of [
+      '[data-text]',
+      '[data-send]',
+      '[data-onboard]',
+      '[data-depart]',
+    ])
+      $<HTMLElement>(this, sel).hidden = true;
+    this.#preview = j ?? null;
+    share.hidden = !j;
   }
 
   /** Works on the days ahead: worked out once per trip and day, after the screen is up. */
@@ -1371,9 +1470,17 @@ export class HomeComponent extends BaseComponent {
     this.#renderFavourites();
   }
 
-  #renderDepartures(list: Journey[], now: number, current?: Journey) {
-    $(this, '[data-dep-title]').textContent =
-      `Departures to ${this.#settings.home}`;
+  #renderDepartures(
+    list: Journey[],
+    today: number | null,
+    current?: Journey,
+    day?: string
+  ) {
+    $(this, '[data-dep-title]').textContent = day
+      ? `${day}: departures to ${this.#settings.home}`
+      : `Departures to ${this.#settings.home}`;
+    // Another day: all of it, nothing "left" and no "now" line.
+    const now = today ?? -Infinity;
     const ol = $<HTMLOListElement>(this, '[data-upcoming]');
     const row = $<HTMLTemplateElement>(this, 'template[data-row]');
     // The whole day; yesterday's late services only while they're recent.
@@ -1393,7 +1500,7 @@ export class HomeComponent extends BaseComponent {
     const items: HTMLElement[] = [];
     let nowLine: HTMLElement | null = null;
     for (const [i, j] of shown.entries()) {
-      if (!nowLine && j.dep >= now) {
+      if (today !== null && !nowLine && j.dep >= now) {
         nowLine = document.createElement('li');
         nowLine.className = 'dep-now-line';
         nowLine.dataset.nowLine = '';
@@ -1424,13 +1531,15 @@ export class HomeComponent extends BaseComponent {
       const walk = j.walkStart;
       const leaveAt = j.dep - (walk?.minutes ?? 0);
       const when =
-        j.dep < now
-          ? `left ${duration(now - j.dep)} ago`
-          : walk
-            ? leaveAt <= now
-              ? 'leave now'
-              : `leave in ${duration(leaveAt - now)}`
-            : `in ${duration(j.dep - now)}`;
+        today === null
+          ? ''
+          : j.dep < now
+            ? `left ${duration(now - j.dep)} ago`
+            : walk
+              ? leaveAt <= now
+                ? 'leave now'
+                : `leave in ${duration(leaveAt - now)}`
+              : `in ${duration(j.dep - now)}`;
       const cs = changesOf(j);
       mid.innerHTML = [j.mode, ...cs.map((c) => c.mode)].map(modeIcon).join('');
       if (this.#usualDep === j.dep) {
@@ -1453,7 +1562,7 @@ export class HomeComponent extends BaseComponent {
       mid.append(text, sr(', '), note);
       (i < lastLeft ? earlier : items).push(li);
     }
-    if (!nowLine && shown.length) {
+    if (today !== null && !nowLine && shown.length) {
       nowLine = document.createElement('li');
       nowLine.className = 'dep-now-line';
       nowLine.dataset.nowLine = '';
