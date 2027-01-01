@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T11:21:18Z",
+  "generated_at": "2027-01-01T20:00:51Z",
   "repository": "sholtomaud/arrivals",
   "mode": "github",
   "price_table": {
@@ -346,7 +346,7 @@
   "payoff": [
     {
       "date": "2027-01-01",
-      "readiness_score": 95,
+      "readiness_score": 97,
       "monthly_savings": {
         "low": 0,
         "high": 0
