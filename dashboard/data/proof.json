@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T10:37:33Z",
+  "checked_at": "2027-01-01T11:21:18Z",
   "ok": false,
   "source": "local:proof-lock.json",
-  "root_sha256": "0866cdc895958fb17580f30f2ee8b1d9a0a0ca11af328e47a70b832edcb84d37",
-  "locked_files": 88,
+  "root_sha256": "14d5611a00eb8b8d9109c211f99624464e866ee88a8b121430f70ad67f82eae2",
+  "locked_files": 90,
   "harness_files": 12,
-  "test_files": 76,
+  "test_files": 78,
   "metric_floors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -17,20 +17,15 @@
   "authorized_changes": [],
   "violations": [
     {
-      "code": "modified-harness-file",
-      "path": ".github/workflows/ci.yml",
-      "message": "Locked harness file \".github/workflows/ci.yml\" was modified (expected 1b2f72e77a92, got 1b1a3bb00417). Requires \"allow-harness-change\" PR label."
-    },
-    {
-      "code": "modified-harness-file",
-      "path": "scraper/requirements-dev.txt",
-      "message": "Locked harness file \"scraper/requirements-dev.txt\" was modified (expected 6a22d41acfe1, got 4d5f606ee15b). Requires \"allow-harness-change\" PR label."
+      "code": "modified-test-file",
+      "path": "e2e/visual-baselines.spec.js",
+      "message": "Locked test file \"e2e/visual-baselines.spec.js\" was modified (expected e3726a58da41, got 11fbbb773b26). Fix the implementation or request \"allow-test-change\" PR label."
     }
   ],
   "changelog": {
     "valid": true,
-    "count": 47,
-    "head_attestation": "6448f434d8d1fb6799ae6f81299283566e5cf57e6db42eb05f45b21659ea89aa",
+    "count": 48,
+    "head_attestation": "7796807f30884e56331fbcc209acc470c5fbced42e2b0f5fa7cd16878a1c7ba2",
     "errors": []
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2027-01-01T10:37:33Z",
+  "evaluated_at": "2027-01-01T11:21:18Z",
   "repository": "sholtomaud/arrivals",
   "decision": {
     "proceed": false,
@@ -14,8 +14,6 @@
     "open_agent_prs": 0,
     "max_open_agent_prs": 2,
     "ci_failing_now": [
-      "Agentic Uplift",
-      "CI",
       "Scrape and Deploy"
     ],
     "agentic_monthly_spend": 0,

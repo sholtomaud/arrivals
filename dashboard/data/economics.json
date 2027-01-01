@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T10:37:33Z",
+  "generated_at": "2027-01-01T11:21:18Z",
   "repository": "sholtomaud/arrivals",
   "mode": "github",
   "price_table": {
@@ -275,11 +275,11 @@
   },
   "compliance": {
     "people": {
-      "prs": 17,
+      "prs": 18,
       "conventional_title": 1,
-      "links_issue": 0.294,
+      "links_issue": 0.278,
       "attributed": null,
-      "touches_tests": 0.538,
+      "touches_tests": 0.571,
       "ci_green_first_push": null
     },
     "agents": {
