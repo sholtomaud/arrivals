@@ -76,7 +76,7 @@ test('asking for a new region opens a pre-filled issue', () => {
   const url = new URL(addRegionUrl());
   assert.equal(
     url.origin + url.pathname,
-    'https://github.com/sholtomaud/vline-arrivals/issues/new'
+    'https://github.com/sholtomaud/arrivals/issues/new'
   );
   assert.match(url.searchParams.get('title') ?? '', /^Add a region: /);
   assert.match(url.searchParams.get('body') ?? '', /GTFS/);

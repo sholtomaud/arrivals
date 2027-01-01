@@ -66,7 +66,11 @@ test('GTFS data: fallback PDFs are not downloaded and pickers list official name
   expect(fetched.sort()).toEqual(routes.map((r) => r.id).sort());
   await page.getByRole('combobox', { name: 'To' }).click();
   await expect(page.getByRole('option', { name: 'Wendouree' })).toBeVisible();
-  const options = await page.getByRole('option').allTextContents();
+  // The To picker's list (not other options on the page, such as the Day chooser's).
+  const options = await page
+    .getByRole('listbox', { name: 'To stations' })
+    .getByRole('option')
+    .allTextContents();
   await page.keyboard.press('Escape');
   expect(options).toContain('Wendouree');
   expect(options.some((o) => /\d|\barr\b/.test(o))).toBe(false);

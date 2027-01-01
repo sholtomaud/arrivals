@@ -124,10 +124,7 @@ test('App security: what it is, what it keeps, the permissions, the build report
   await expect(main).toContainText('no support');
   await expect(
     main.getByRole('link', { name: 'raise an issue on GitHub' })
-  ).toHaveAttribute(
-    'href',
-    'https://github.com/sholtomaud/vline-arrivals/issues'
-  );
+  ).toHaveAttribute('href', 'https://github.com/sholtomaud/arrivals/issues');
   await main.getByText('The MIT licence in full').click();
   await expect(main).toContainText('THE SOFTWARE IS PROVIDED "AS IS"');
   await accessible(page, 'App security');

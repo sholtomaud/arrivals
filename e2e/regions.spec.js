@@ -189,6 +189,6 @@ test('"Use my location" picks the region you are in; ask for one that is missing
   const ask = page.getByRole('link', { name: 'Ask for another region' });
   await expect(ask).toHaveAttribute(
     'href',
-    /^https:\/\/github\.com\/sholtomaud\/vline-arrivals\/issues\/new\?title=Add\+a\+region/
+    /^https:\/\/github\.com\/sholtomaud\/arrivals\/issues\/new\?title=Add\+a\+region/
   );
 });

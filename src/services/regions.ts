@@ -85,9 +85,7 @@ export function switchRegion<S extends WithRegions>(
 
 /** A pre-filled GitHub issue asking for another network. */
 export function addRegionUrl(): string {
-  const url = new URL(
-    'https://github.com/sholtomaud/vline-arrivals/issues/new'
-  );
+  const url = new URL('https://github.com/sholtomaud/arrivals/issues/new');
   url.searchParams.set('title', 'Add a region: ');
   url.searchParams.set(
     'body',

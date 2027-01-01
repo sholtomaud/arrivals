@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 // The link preview (LinkedIn, Slack, Messages, …): Open Graph and Twitter
 // card tags, with absolute URLs, and a 1200 x 627 image.
-const SITE = 'https://sholtomaud.github.io/vline-arrivals/';
+const SITE = 'https://sholtomaud.github.io/arrivals/';
 
 test('a shared link shows a title, a description and a large picture', async ({
   page,

@@ -1,13 +1,20 @@
 # 🚆 Arrivals
 
-*(formerly V/Line Arrivals; the repository keeps its name.)*
+**When will I get home?** Pick where you're going, from a station or from
+where you are, and Arrivals shows the whole journey (the walk, each train,
+tram, coach or ferry, and every change) with the time you'll arrive. Press
+**I'm departing now** when the train pulls out, and it allows for a late
+train: all things being equal.
 
-**When will I get home?** Set your departure station and home town once, press
-**I'm departing now** when the train pulls out, and the app tells you when
-you'll arrive — all things being equal.
+It covers Victoria (V/Line, with Melbourne's Metro trains and trams),
+South East Queensland, Perth and Auckland, works offline, and needs no
+account.
 
-**Live site:** https://sholtomaud.github.io/vline-arrivals/
-· **Agentic Uplift cockpit:** https://sholtomaud.github.io/vline-arrivals/dashboard/
+**Live site:** https://sholtomaud.github.io/arrivals/
+· **Agentic Uplift cockpit:** https://sholtomaud.github.io/arrivals/dashboard/
+
+*Formerly V/Line Arrivals, at `sholtomaud.github.io/vline-arrivals/`. See
+[Moving from the old address](#moving-from-the-old-address).*
 
 ## Install it on your phone
 
@@ -40,8 +47,8 @@ iPhone SE to the iPhone 16 Pro Max and iPad Pro.
 
 ## How the estimate works
 
-V/Line has no public real-time feed for regional trains, so the app reasons
-from the timetable:
+The app doesn't use realtime feeds yet (Victoria's needs an API key and a
+relay; see issue #26), so it reasons from the timetable:
 
 1. It finds the services from your station to your destination that run
    today: direct ones, and trips with changes (say, a train to Ballarat and
@@ -63,8 +70,9 @@ next morning).
 
 ## Using it
 
-- **From / To** are type-ahead lists of every V/Line train station and coach
-  stop, grouped by network. Your choice is saved as the default.
+- **From / To** are type-ahead lists of the stations and stops in your
+  region's timetables, grouped by mode (train stations, coach stops, tram
+  stops, ferry wharves…). Your choice is saved as the default.
 - **Your location** (first in From): plan from where you are. One location
   fix when you choose it; the app finds the stations and stops within about a
   15-minute walk, adds the walk ("Walk 6 min, 300 m"), and shows the journey
@@ -81,6 +89,12 @@ next morning).
   off, on a line coloured and patterned by mode, and, once you're on it,
   where the train is. Colour is never the only difference: each mode also
   has its own line pattern and icon.
+- **Day** (under From and To): today, or plan up to a week ahead. On
+  another day, Departures is that day's whole timetable and the board shows
+  the service you tap (or the day's first) with its arrival time; the share
+  button sends it with the day ("Catching the 10:00 tomorrow 🚆 ETA Ballarat
+  11:15"). "Departing now", GPS and the countdown are for today, and the app
+  always opens on today.
 - **Departures** is today's timetable, in the page: from the last service
   that left to the end of the day, with **Show earlier services** above it.
   Tap one to see when it gets you home; then **I'm on the 15:25** starts the
@@ -190,6 +204,24 @@ Phones keep their settings and timetables per address, so anyone already
 using the github.io address starts afresh on the new one: worth doing before
 the app is promoted widely.
 
+## Moving from the old address
+
+The repository was renamed from `vline-arrivals` to `arrivals`, so the site
+moved from `sholtomaud.github.io/vline-arrivals/` to
+`sholtomaud.github.io/arrivals/`. GitHub redirects the repository, but not
+the Pages site: the old address no longer loads, and links shared from it
+(live trip links too) stop working.
+
+- **If you installed the app** from the old address, open the new one and
+  add it to your home screen again, then remove the old icon. Settings,
+  favourites and downloaded timetables are kept per address, so set your
+  trip once more (the timetables download again by themselves).
+- **To keep old links working,** a repository named `vline-arrivals` with
+  Pages turned on and a one-line redirect page would send visitors on.
+- Inside the app, storage still uses its original names
+  (`vline-arrivals:settings`, the `vline-arrivals` timetable database, the
+  offline cache): renaming them would wipe what phones have kept.
+
 ## Adding a region
 
 Any network with an open GTFS feed (no API key) can be added:
@@ -221,13 +253,13 @@ phone's time zone is in; **Settings › Region** lets you choose another, or
 **Use my location** to pick the one you're in (your location stays on the
 phone). Each region has its own timetables, clock and last trip.
 
-The header shows the region with its country ("Vic, AU"), and every list
-of regions is grouped by country.
+The header shows the region with its country ("Vic, AU", "Auckland, NZ"),
+and every list of regions is grouped by country.
 
 | Region | Trains | Timetables |
 |---|---|---|
-| Victoria | V/Line (and Metro, optional) | Victoria's GTFS Schedule, V/Line PDFs as a fallback |
-| South East Queensland | Queensland Rail | Translink's SEQ GTFS feed |
+| Victoria | V/Line (Metro trains and trams optional) | Victoria's GTFS Schedule, V/Line PDFs as a fallback |
+| South East Queensland | Queensland Rail (ferries optional) | Translink's SEQ GTFS feed |
 | Perth | Perth trains | PTA timetable data, available free of charge from www.transperth.wa.gov.au |
 | Auckland (New Zealand) | Auckland trains | Auckland Transport's GTFS feed, CC BY 4.0 |
 
@@ -245,14 +277,19 @@ pre-filled GitHub issue), or add it to `src/regions.json` with its GTFS link.
    landmark name used in different places gets the nearest town
    ("General Store, Nathalia"), so one name always means one place.
    **Melbourne's Metro trains and trams** come from the same feed as
-   optional packs (and Brisbane's ferries from Translink's feed).
+   optional packs (and Brisbane's ferries from Translink's feed). Each route
+   is published twice: the plain file, and a compact copy (each stopping
+   pattern stored once) that phones download, about 13 times smaller.
    Phones download only the lines your trips use (picking Werribee adds the
    Werribee line, a tram stop adds its tram route), or all of them, or none,
    as you choose in Settings › Networks.
    Journeys then change between Metro and V/Line at shared stations
    (Footscray, Southern Cross, …). A change is only suggested if it gets you
    there sooner or lets you leave at least 10 minutes later.
-2. **V/Line's PDF timetables, as a fallback.** They're still scraped every
+2. **Other regions:** each region's open GTFS feed (the table above), its
+   trains plus any optional packs, rebuilt weekly with the same tidied
+   names and compact copies.
+3. **V/Line's PDF timetables, as a fallback.** They're still scraped every
    week. A regular PDF is only used if there's no GTFS data; a temporary PDF
    (works, events) is only used if GTFS doesn't already contain its
    departures, which the scraper checks automatically.
@@ -261,8 +298,9 @@ pre-filled GitHub issue), or add it to `src/regions.json` with its GTFS link.
 
 ```
                 ┌──────────────── weekly (and on push) ────────────────┐
- GTFS feed ────►│ scraper/gtfs.py: V/Line trains + coaches (only when   │
-                │   the open data catalogue says the feed changed)      │
+ GTFS feeds ───►│ scraper/gtfs.py: V/Line trains + coaches, Metro and   │
+                │   tram packs (only when the catalogue says the feed   │
+                │   changed); each other region's feed, --region <id>   │
  vline.com.au   │ deploy.yml                                            │
  master page ──►│ scraper/scrape.py (PDF fallback)                      │
  + PDFs         │  • skip known regular PDFs (V/Line gives every upload │
@@ -270,11 +308,14 @@ pre-filled GitHub issue), or add it to `src/regions.json` with its GTFS link.
                 │  • download new + temporary PDFs, sha256 them         │
                 │  • parse only PDFs whose hash changed                 │
                 │  • nothing changed → stop, no build, no deploy        │
-                │ vite build (Boba app) → merge into gh-pages → Pages   │
+                │ vite build (Boba app) → Pages; gh-pages keeps the     │
+                │   data as one fresh commit each deploy                │
                 └───────────────────────────────────────────────────────┘
  gh-pages:  /            the app
-            /data/       index.json (+ overall hash), timetables/<id>.json and
-                         their compact copies in timetables-v2/<id>.json
+            /data/       Victoria: index.json (+ overall hash),
+                         timetables/<id>.json and their compact copies in
+                         timetables-v2/<id>.json
+            /data/regions/<id>/  the same for each other region
             /dashboard/  Agentic Uplift cockpit (uplift.yml)
 
  Browser:   service worker → app shell cached on first visit (offline first)
@@ -299,7 +340,8 @@ train doesn't stop.
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 2. Run **Actions → Scrape and Deploy → Run workflow** (tick *full* for the
-   first run if you like). It scrapes, builds and deploys.
+   first run if you like). It scrapes, builds and deploys, and runs by itself
+   every Monday at 05:23 (Melbourne time).
 3. Optional, for the agentic workflows: add an `ANTHROPIC_API_KEY` secret, and
    create the labels `allow-test-change`, `allow-harness-change`,
    `agent-ready`.
@@ -335,13 +377,18 @@ proof-aware circuit breaker allows it.
 ## Limitations
 
 - Journeys can change between V/Line trains and coaches, and Metro trains,
-  trams and Brisbane's ferries when those packs are on, but not buses yet.
+  trams and Brisbane's ferries when those packs are on. Buses are planned
+  for after the beta (issue #53).
+- Planning from your location counts only stops in the timetables on your
+  phone, and walks are straight-line, not along streets.
+- No realtime delays or cancellations yet (issue #26).
 - "All things being equal": the train is assumed to neither make up nor lose
   more time. It is an estimate, not live tracking — check
   [vline.com.au](https://www.vline.com.au/) for disruptions.
-- Public-holiday timetables are flagged when a PDF says so, but the app does
-  not yet know Victoria's public holiday dates.
-- Not affiliated with V/Line.
+- GTFS timetables include public-holiday changes; for the fallback PDF
+  timetables, public-holiday timetables are only flagged when a PDF says so.
+- Not affiliated with V/Line, Queensland Rail, Transperth or Auckland
+  Transport.
 
 ## License
 

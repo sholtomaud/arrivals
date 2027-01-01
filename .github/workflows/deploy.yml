@@ -122,7 +122,7 @@ jobs:
           grep -q "connect-src 'self';" dist/index.html
           # The link preview points at the domain the site is served from.
           if [ -n "$domain" ]; then
-            sed -i "s#https://sholtomaud.github.io/vline-arrivals/#https://$domain/#g" dist/index.html
+            sed -i "s#https://sholtomaud.github.io/arrivals/#https://$domain/#g" dist/index.html
           fi
           # The Safety page's build report: this commit, its tests and seal.
           node scripts/safety-report.ts dist

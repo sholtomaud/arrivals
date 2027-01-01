@@ -471,3 +471,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Plan from your location (#60): new tests src/services/from-here.test.ts and e2e/from-here.spec.js added to the seal. No existing test changed.
 - **Previous Attestation:** `def0eca2117ebcf39492f0b18aa51b042bf5dd5c4e839dc8f80d371607ac82b3`
 - **Attestation SHA-256:** `6448f434d8d1fb6799ae6f81299283566e5cf57e6db42eb05f45b21659ea89aa`
+
+## 2027-01-01T10:49:16Z — `f11e7b4` (PASS)
+
+- **Commit:** `f11e7b4`
+- **Timestamp:** `2027-01-01T10:49:16Z`
+- **Proof Lock Root SHA-256:** `14d5611a00eb8b8d9109c211f99624464e866ee88a8b121430f70ad67f82eae2`
+- **Verdict:** `PASS`
+- **Summary:** Plan ahead and the rename to arrivals. Sealed tests updated, none weakened: e2e/help-safety.spec.js, e2e/regions.spec.js, src/services/regions.test.ts and e2e/social.spec.js now expect the repository's new address (github.com/sholtomaud/arrivals, sholtomaud.github.io/arrivals); e2e/gtfs.spec.js checks the To picker's own options (its page-wide option query also caught the new Day chooser). New: src/services/plan-day.test.ts, e2e/plan-ahead.spec.js.
+- **Previous Attestation:** `6448f434d8d1fb6799ae6f81299283566e5cf57e6db42eb05f45b21659ea89aa`
+- **Attestation SHA-256:** `7796807f30884e56331fbcc209acc470c5fbced42e2b0f5fa7cd16878a1c7ba2`
