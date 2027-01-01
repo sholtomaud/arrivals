@@ -85,7 +85,7 @@ export class SafetyPage extends BaseComponent {
           ? [
               `, last sealed ${new Date(r.attestation.at).toLocaleDateString('en-AU', { dateStyle: 'medium', timeZone: currentZone() })} (${r.attestation.verdict}; `,
               link(
-                'https://github.com/sholtomaud/vline-arrivals/blob/main/PROOF_CHANGELOG.md',
+                'https://github.com/sholtomaud/arrivals/blob/main/PROOF_CHANGELOG.md',
                 'the log'
               ),
               ').',

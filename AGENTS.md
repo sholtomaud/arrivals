@@ -49,6 +49,9 @@ There is no server. Everything runs in two places:
   ("Your location", what From holds), the stops within `REACH_M`, and
   journeys from them with `walkStart`; one is kept only if no other lets you
   leave as late and arrive as early. `upcoming` counts the walk.
+- `src/services/plan-day.ts` — planning another day: the Day chooser's
+  days (a week), each day's clock (from midnight), and the day in words for
+  shared messages.
 - `src/services/location-help.ts` — what to say, by phone, when location
   is refused.
 - `src/regions.json` — the regions: id, name, short name, abbreviation
@@ -62,6 +65,10 @@ There is no server. Everything runs in two places:
   (`setZone` in eta-service.ts) and the data path and database
   (`setDataRegion` in timetable-store.ts; Victoria keeps the original
   database, others get `vline-arrivals-<id>`).
+  Storage keeps the app's original names (`vline-arrivals:*` in
+  localStorage, the `vline-arrivals` databases, the service worker's
+  caches) although the repository and site are now `arrivals`: renaming
+  them would wipe what phones have kept. Don't rename them.
 - `src/components/help-page`, `src/components/safety-page` — install
   steps per phone and browser, and what the app keeps, asks for and how
   it's checked. The Safety page's claims must stay true: if you add a

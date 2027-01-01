@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "0866cdc895958fb17580f30f2ee8b1d9a0a0ca11af328e47a70b832edcb84d37",
+  "rootSha256": "14d5611a00eb8b8d9109c211f99624464e866ee88a8b121430f70ad67f82eae2",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -26,7 +26,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "zone": "harness",
-      "sha256": "1b2f72e77a924e0c3f8f64c8ead2ac94540ceab75339ce7f1733f591e15f1820"
+      "sha256": "1b1a3bb004177ea5de0f974aeaa99d7044c785e7d038dd940efa891bcd514724"
     },
     {
       "path": ".github/workflows/proof-gate.yml",
@@ -76,7 +76,7 @@
     {
       "path": "e2e/gtfs.spec.js",
       "zone": "tests",
-      "sha256": "4af326a73ab99bbc878b72d672b6fccfbbea8241ab1cd62026dc17fa0b0dd208"
+      "sha256": "e926399df0413943a3f86372fc0a83444648a360148f0d2c0ca41cda8d79cb5f"
     },
     {
       "path": "e2e/header.spec.js",
@@ -86,7 +86,7 @@
     {
       "path": "e2e/help-safety.spec.js",
       "zone": "tests",
-      "sha256": "8497efa432b5680cad78967c254384bb03ad5bfdbfa6c5e23b7999759b9eb96c"
+      "sha256": "33ee1284146d3b31e787aa49a3f01455e9ce69ae90872cd8d0be2535d340f86a"
     },
     {
       "path": "e2e/journey-line-fold.spec.js",
@@ -119,6 +119,11 @@
       "sha256": "426f5170a25e9598241a8495f56255b8b456dedecee5b8e6ff06e1b6df1a1578"
     },
     {
+      "path": "e2e/plan-ahead.spec.js",
+      "zone": "tests",
+      "sha256": "dad4b9c2cddd3bf888c816468973cd5276f792013ddb6bd26c8e012fd6176a01"
+    },
+    {
       "path": "e2e/planning.spec.js",
       "zone": "tests",
       "sha256": "39a12317cea5f994caa2a9a307757ad2acf05d6837298a4b8ec2f2c4b1071e48"
@@ -131,7 +136,7 @@
     {
       "path": "e2e/regions.spec.js",
       "zone": "tests",
-      "sha256": "e636697ff6f422befd496b59a4480e4b25ae8e82497e87b740d9aad32e40c4d6"
+      "sha256": "363251dae04df3f2c6151fc00398ae9554d96a5a6d0b298ce059eea36f765690"
     },
     {
       "path": "e2e/share-planned.spec.js",
@@ -146,7 +151,7 @@
     {
       "path": "e2e/social.spec.js",
       "zone": "tests",
-      "sha256": "be04fb8d1f44387687b9d6209e176fcc7973866c3aaaa145bace82cd64e07df8"
+      "sha256": "3c63a9a4597221ea09359e5543001ea186e6ec5cef2945c49e794fa618e214a2"
     },
     {
       "path": "e2e/text.spec.js",
@@ -186,7 +191,7 @@
     {
       "path": "scraper/requirements-dev.txt",
       "zone": "harness",
-      "sha256": "6a22d41acfe1562ed36cae11b21c00fceb2bd74b282e4e9e89b7efdf711a40de"
+      "sha256": "4d5f606ee15b7a17702abcb50786202fd5d6b1a0d089a2af7f3908ca471594ac"
     },
     {
       "path": "scraper/tests/make_compact_fixture.py",
@@ -394,6 +399,11 @@
       "sha256": "ec679310ccc1987237930529a43200bbb73610fd05c65ae88b3c45b126175f95"
     },
     {
+      "path": "src/services/plan-day.test.ts",
+      "zone": "tests",
+      "sha256": "667c65818f5b2441ec0d0ccbf1cd10bb5e1e011c69fda8a648b7f3324feb7cd1"
+    },
+    {
       "path": "src/services/planned-message.test.ts",
       "zone": "tests",
       "sha256": "927ea7d63ac59bce5ad8b725af7e5a2ad9d1282aec16afd168b3e9b315a0027b"
@@ -401,7 +411,7 @@
     {
       "path": "src/services/regions.test.ts",
       "zone": "tests",
-      "sha256": "f9dffd4dfc5cfeb31b5359b85d27e81807d651cbf34f26c099bb5dbe0e58fc8c"
+      "sha256": "728fca13ebdfe7cdad7740c4397909bf3f7c42d2a973d0edf1f77d08333bbd06"
     },
     {
       "path": "src/services/share-service.test.ts",
@@ -446,7 +456,7 @@
     {
       "path": "uplift.config.json",
       "zone": "harness",
-      "sha256": "4ec2675ae016f21b363e250fad4ad8ae89192523a0706504f1c0fcbcd08a8d24"
+      "sha256": "28c1a7cb94d0f6bf214c2cfe0154f4490b7736b146f985a6530bfa4dae9f05f6"
     }
   ]
 }

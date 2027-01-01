@@ -300,7 +300,7 @@ export class SettingsPage extends BaseComponent {
       (this.#style() === 'pickup'
         ? `${form.contactName.value.trim() ? `Hi ${form.contactName.value.trim()}` : 'Hi'}, please pick me up at ${home} station at 19:22 🚆`
         : `Leaving now 🚆 ETA ${home} 19:22`) +
-      (form.includeLink.checked ? '\nhttps://…/vline-arrivals/?trip=1…' : '');
+      (form.includeLink.checked ? '\nhttps://…/arrivals/?trip=1…' : '');
   }
 }
 

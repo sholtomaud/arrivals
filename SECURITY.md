@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please do not open a public issue. Report it privately through
-[GitHub's private vulnerability reporting](https://github.com/sholtomaud/vline-arrivals/security/advisories/new).
+[GitHub's private vulnerability reporting](https://github.com/sholtomaud/arrivals/security/advisories/new).
 
 We aim to reply within 2 working days and to fix confirmed issues within 7 days.
 

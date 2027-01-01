@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "projectName": "vline-arrivals",
+  "projectName": "arrivals",
   "proofLock": {
     "harnessPaths": [
       ".github/CODEOWNERS",
