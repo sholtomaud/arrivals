@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T20:00:51Z",
+  "generated_at": "2027-01-02T06:44:18Z",
   "repository": "sholtomaud/arrivals",
   "mode": "github",
   "price_table": {
@@ -307,7 +307,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 1,
+      "days_elapsed": 2,
       "days_in_month": 31
     },
     "agentic": {
@@ -325,7 +325,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 1,
+      "days_elapsed": 2,
       "days_in_month": 31
     }
   },
@@ -345,7 +345,7 @@
   },
   "payoff": [
     {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "readiness_score": 97,
       "monthly_savings": {
         "low": 0,
